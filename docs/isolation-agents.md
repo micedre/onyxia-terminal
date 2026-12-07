@@ -77,10 +77,10 @@ Constat fait dans un service SSP Cloud (octobre 2026), qui guide tous les choix 
 
 | Élément | Constat | Conséquence |
 |---|---|---|
-| Variables d'environnement | ~24 secrets (`AWS_*`, `VAULT_*`, `GIT_PERSONAL_ACCESS_TOKEN`, `KUBERNETES_*`, `OPENAI_API_KEY`…) | un processus du même utilisateur peut les lire dans `/proc/<pid>/environ` : **retirer les variables avant de lancer l'agent ne suffit pas** |
+| Variables d'environnement | ~24 secrets (`AWS_*`, `VAULT_*`, `GIT_PERSONAL_ACCESS_TOKEN`, `GIT_PROVIDERS`, `KUBERNETES_*`, `OPENAI_API_KEY`…) | un processus du même utilisateur peut les lire dans `/proc/<pid>/environ` : **retirer les variables avant de lancer l'agent ne suffit pas** |
 | Compte de service | jeton monté dans `/var/run/secrets/kubernetes.io/serviceaccount`, droits `admin` sur le namespace (`pods/exec`, créer des pods…) | accès complet au namespace pour qui lit ce fichier |
 | sudo | `onyxia ALL=(ALL) NOPASSWD: ALL` | tout processus de l'utilisateur peut devenir root |
-| Fichiers | `~/.aws`, `~/.kube`, `~/.git-credentials`… écrits par le script d'init | lisibles par l'utilisateur |
+| Fichiers | `~/.aws`, `~/.kube`, `~/.git-credentials`… écrits par le script d'init ; socket du cache d'identifiants git (`~/.cache/git/credential/`, jetons OAuth) | lisibles par l'utilisateur |
 | Espaces de noms utilisateur | `unshare -Ur` fonctionne, seccomp non confiné | — |
 | **AppArmor** | profil `cri-containerd.apparmor.d` (enforce) : **tout `mount` est refusé**, même dans un namespace utilisateur | bubblewrap, nsjail, `unshare -m`… sont **inutilisables** (`bwrap: Failed to make / slave: Permission denied`) |
 | **Landlock** | ABI 6 disponible (noyau 6.12), non bloqué par AppArmor, sans privilège | restriction des fichiers par chemin et des connexions TCP par port |

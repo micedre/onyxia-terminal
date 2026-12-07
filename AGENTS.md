@@ -123,7 +123,7 @@ Rationale behind non-obvious implementation choices (the README only gives an ov
 | Neovim | official archive (Ubuntu 24.04's is too old for LazyVim); OSC 52 clipboard, paste from the register (reading the clipboard via OSC 52 would block under tmux) |
 | opencode | onyxia-base install script; in CI, GitHub token passed as a build secret (avoids the anonymous API limit); config mounted by the chart (`library-chart.secretOpencode`) |
 | **Init** | |
-| Git repository from the form | `onyxia-init.sh` (onyxia-base) only clones `git.repository` when a git token is set; without one, `start.sh` clones the (public) repo itself |
+| Git credentials and clones | all in `onyxia-init.sh` (onyxia-base): `GIT_PROVIDERS` (chart `git.forges`: identity per forge, token via credential-store or OAuth via git-credential-oauth + credential-cache, unset after init) and `GIT_REPOSITORIES` (chart `git.repositories`, cloned without token in the URL), exposed by library-chart ≥ 2.1.11; the Dockerfile only asserts the base is recent enough. Don't override `HOME`/`XDG_CACHE_HOME` for the user: the cache socket (refresh tokens) lives there |
 | zsh and init scripts | `~/.bashrc` carries an end-of-config marker; `~/.zshrc` sources what init scripts append after it |
 | **Agents** | |
 | Isolated agents | `agent` user + Landlock (landrun) + tinyproxy + LLM key proxy; bubblewrap rejected because the pods' AppArmor profile denies mounts; see `docs/isolation-agents.md` |
@@ -183,7 +183,6 @@ vscode-python compatibility: `local/install-vscode.sh` (release `vscode-term`, v
 - **SSP Cloud pods:**
   - the AppArmor profile `cri-containerd.apparmor.d` denies `mount`, so bubblewrap and similar can't work;
   - Landlock ABI 6 works: landrun needs `--best-effort`, and `agent-session` checks ABI ≥ 4 itself. Agent sessions also can't `bind` TCP ports (verified).
-- **onyxia-init.sh clone bug:** without `GIT_PERSONAL_ACCESS_TOKEN`, `CLONE_URL` is never set, so `git.repository` isn't cloned (`fatal: You must specify a repository to clone`). `start.sh` clones it as a fallback. Upstream fix belongs in onyxia-base.
 - **`kubectl exec`** with background processes hangs until they exit. Use `setsid nohup … >/dev/null 2>&1 </dev/null &` and a `timeout`.
 - **zsh** asks for confirmation on `rm *`, which breaks scripted terminal tests. Use fresh directories instead.
 - **Page cache:** the enriched index page is cached as `~/.cache/onyxia-terminal/index-vN.html`. That path is not persistent, but bump `FONT_INDEX` in `start.sh` when the page structure changes.
@@ -199,6 +198,7 @@ vscode-python compatibility: `local/install-vscode.sh` (release `vscode-term`, v
 | Theme | `themes.json`, `theme.sh`, `terminal-page.js`, `tmux.conf` (User1/2, hooks), `nvim-onyxia.lua`, `login.html` | `theme.mjs` |
 | Port proxy | `nginx-terminal.conf`, `nginx-proxy-common.conf`, `ports.sh`, `terminal-page.js`, `login.html` (`?next=`), chart `TERMINAL_URL` | `proxy.mjs` |
 | Desktop apps (Xpra) | `images/xpra`, `images/<app>/`, `start.sh` (`start_application`), chart `apps`/`launcher`, schema `launcher.app.listEnum`, CI steps, `images/build.sh` | `run.sh app [title]` (`app.mjs`: GET / = 200, Xpra password, window title, screenshot); for vscode-python, run `node app.mjs` directly (pod `vscode-term-vscode-python-0`, container `vscode-python`) |
+| Git (forges, clones) | `onyxia-init.sh` of onyxia-base, Dockerfile assertion, chart `git.*` (library-chart secret) | `helm template` of the git secret, then manual checks in the pod |
 | Agent isolation | `agent-session.sh`, `agent-*.conf`, `agent-session-config.py`, Dockerfile (`agent` user, landrun, tinyproxy) | manual checks, see `docs/isolation-agents.md#vérifications` |
 
 When adding a feature, update `aide.txt`, `chart/terminal/templates/NOTES.txt` (FR and EN),

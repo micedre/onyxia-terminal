@@ -81,6 +81,8 @@
   quarto             documents (Chrome headless inclus pour les diagrammes)
   opencode           assistant de code IA (si activé dans Onyxia)
   k                  kubectl ; helm, aws (S3), git, fzf (Ctrl+R), z <dossier>
+  git push           forge OAuth sans session : un code s'affiche, à saisir
+                     dans le navigateur à l'adresse indiquée
 
   Session
   ───────

@@ -22,6 +22,7 @@
 - Thème clair / sombre : Alt+m ou le bouton [◐] de la barre d'état (mémorisé par le navigateur).
 - Applications web lancées dans le terminal (localhost:PORT) : cliquez sur l'URL affichée ou ouvrez `/proxy/PORT/` ; `ports` liste les ports en écoute.
 - Tous les raccourcis : Alt+h ou le bouton [?] aide de la barre d'état.
+- Git : les forges connectées à Onyxia sont configurées (identité, jeton ou OAuth) et les dépôts choisis clonés dans `~/work`. Forge OAuth sans session : le premier `git push` affiche un code à saisir dans le navigateur.
 - `agent-session` : un agent IA isolé (sans identifiants, internet via un proxy à liste blanche).
 - Ctrl+W ferme l'onglet du navigateur : installez la page en application (menu du navigateur) pour libérer ces raccourcis.
 {{ end -}}
@@ -41,6 +42,7 @@
 - Light / dark theme: Alt+m or the [◐] status-bar button (remembered by the browser).
 - Web apps started in the terminal (localhost:PORT): click the printed URL or open `/proxy/PORT/`; `ports` lists listening ports.
 - All shortcuts: Alt+h or the [?] aide button in the status bar.
+- Git: the forges connected in Onyxia are configured (identity, token or OAuth) and the chosen repositories cloned in `~/work`. OAuth forge without a session: the first `git push` shows a code to enter in the browser.
 - `agent-session`: an isolated AI agent (no credentials, internet through an allowlist proxy).
 - Ctrl+W closes the browser tab: install the page as an app (browser menu) to free these shortcuts.
 {{ end -}}

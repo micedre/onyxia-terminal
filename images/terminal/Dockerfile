@@ -2,6 +2,12 @@ FROM inseefrlab/onyxia-base:latest
 
 USER root
 
+# Identifiants git par forge (GIT_PROVIDERS, jeton ou OAuth) et clone des dépôts
+# (GIT_REPOSITORIES) : gérés par onyxia-init.sh de l'image de base, avec
+# git-credential-oauth. On refuse une base trop ancienne (en cache, par exemple).
+RUN grep -q GIT_REPOSITORIES /opt/onyxia-init.sh && command -v git-credential-oauth >/dev/null \
+    || { echo "inseefrlab/onyxia-base trop ancienne : GIT_PROVIDERS/GIT_REPOSITORIES non gérés" >&2; exit 1; }
+
 ARG TTYD_VERSION=1.7.7
 ARG TRZSZ_VERSION=1.2.0
 ARG FZF_VERSION=0.74.5

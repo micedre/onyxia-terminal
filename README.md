@@ -58,11 +58,12 @@ https://datalab.sspcloud.fr/launcher/ide/vscode-python?name=«agent-projet»&aut
 | `service.image.custom.*` | lance l'image terminal avec le chart `vscode-python` (voir [§3](#3-lancer-limage-avec-le-chart-vscode-python)) |
 | `s3.enabled=false`, `vault.enabled=false` | aucun identifiant S3 ni Vault dans le service |
 | `kubernetes.enabled=false` | le compte de service n'a aucun droit sur le namespace |
-| `git.enabled=true`, `git.repository=…` | le dépôt est cloné au démarrage dans `~/work/projet` (`git.branch=…` pour une autre branche) |
+| `git.enabled=true`, `git.repository=…` | le dépôt est cloné au démarrage dans `~/work/projet` (`git.branch=…` pour une autre branche) ; les dépôts choisis dans le formulaire Onyxia (`git.repositories`) le sont tous |
 | `autoLaunch=true`, `name=…` | lancement direct, sans passer par le formulaire |
 
-Le bloc IA (opencode) est repris du profil Onyxia de l'utilisateur. Votre jeton git
-l'est aussi s'il est renseigné : il reste dans votre session, jamais dans celle de l'agent.
+Le bloc IA (opencode) est repris du profil Onyxia de l'utilisateur. Vos identifiants git
+le sont aussi (jeton, ou forges connectées à Onyxia, par jeton ou OAuth) : ils restent
+dans votre session, jamais dans celle de l'agent.
 
 Puis, dans le terminal :
 
@@ -109,6 +110,7 @@ affichés dans le navigateur : il suffit de remplacer l'image du lien ci-dessus 
 | Fichiers | glisser-déposer sur la page (arrive dans le dossier du panneau actif, même si Neovim y tourne), boutons `[↑]` `[↓]` et clic droit (choix des fichiers à télécharger avec fzf), ou `trz` / `tsz <fichier>` ; seul `~/work` est conservé |
 | Applications web | un serveur lancé dans le terminal (`localhost:8000`) s'ouvre via `/proxy/8000/` (préfixe retiré) ou `/absproxy/8000/` (préfixe conservé), comme code-server ; cliquer sur l'URL affichée l'ouvre directement ; `ports` liste les ports en écoute et leurs liens |
 | Éditeur | Neovim 0.12 + LazyVim préinstallé (plugins et parseurs treesitter inclus, aucun téléchargement au lancement), fichiers cachés (`.github`, `.gitignore`…) affichés dans l'explorateur et les recherches ; `vi`/`vim` = `nvim`, `EDITOR=nvim` |
+| Git | identité et identifiants par forge connectée à Onyxia (jeton, ou OAuth via [git-credential-oauth](https://github.com/hickford/git-credential-oauth), sans jeton dans les URL), dépôts du formulaire clonés dans `~/work` au démarrage ; gérés par `onyxia-init.sh` de l'image de base |
 | IA | opencode configuré par le chart (bloc `ai`, mêmes réglages que les images datascience) |
 | **Agents isolés** | `agent-session` : agent IA sans identifiants, internet via un proxy à liste blanche journalisé, copie git sans remote — voir [docs/isolation-agents.md](docs/isolation-agents.md) |
 | Outils | uv/uvx, Quarto + Chrome headless (diagrammes Mermaid en docx/pdf), kubectl, helm, aws, git, fzf, zoxide, ripgrep, fd, bat, eza, btop, starship |

@@ -92,6 +92,10 @@ git:
   token: ""
   repository: ""
   branch: ""
+  # Remplis par Onyxia : forges connectées (identité, jeton ou OAuth) et dépôts
+  # à cloner, passés à l'image en JSON (GIT_PROVIDERS, GIT_REPOSITORIES)
+  forges: []
+  repositories: []
 
 replicaCount: 1
 imagePullSecrets: []
